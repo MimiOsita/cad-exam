@@ -102,12 +102,17 @@ export class TicketingStack extends cdk.Stack {
         REGION: "eu-west-1",
       },
     });
-    
+
 
     // Subscriptions
 
     ticketingTopic.addSubscription(
       new subs.LambdaSubscription(lambdaA, {
+        filterPolicy: {
+          event_type: sns.SubscriptionFilter.stringFilter({
+            allowlist: ["Concert", "Comedy", "Sport"],
+          }),
+        },
       })
     );
 
