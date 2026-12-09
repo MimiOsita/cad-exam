@@ -102,6 +102,7 @@ export class TicketingStack extends cdk.Stack {
         REGION: "eu-west-1",
       },
     });
+    
 
     // Subscriptions
 
